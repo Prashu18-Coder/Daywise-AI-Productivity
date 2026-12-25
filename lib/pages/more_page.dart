@@ -47,6 +47,7 @@ class MorePage extends StatelessWidget {
       item(Icons.school_outlined, 'Exams', 'Subjects, topics and syllabus progress', const ExamsPage()),
       item(Icons.grid_on_rounded, 'Sudoku', 'A short brain break between focus sessions', const SudokuPage()),
       item(Icons.settings_outlined, 'Settings', 'Profile, daily goals, alerts', const SettingsPage()),
+      const AppFooter(),
     ]);
   }
 }

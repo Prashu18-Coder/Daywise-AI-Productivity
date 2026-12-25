@@ -375,7 +375,7 @@ class _TodayState extends ConsumerState<TodayPage> {
       onRefresh: () async => refresh(),
       child: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 100), children: [
         Row(children: [
-          Image.asset('assets/icon/icon.png', height: 30),
+          const AppLogo(40),
           const SizedBox(width: 10),
           Text('DAYWISE', style: appFont(16, w: FontWeight.w800, color: Pal.accent)),
           const Spacer(),

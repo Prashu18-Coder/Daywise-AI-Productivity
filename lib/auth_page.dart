@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config.dart';
 import 'theme.dart';
+import 'widgets.dart';
 
 /// Turns Supabase's auth errors into something a person can act on.
 String friendlyAuthError(Object e) {
@@ -174,7 +175,7 @@ class _AuthPageState extends State<AuthPage> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
             child: ListView(shrinkWrap: true, padding: const EdgeInsets.all(24), children: [
-              Image.asset('assets/icon/icon.png', height: 72),
+              const Center(child: AppLogo(112)),
               const SizedBox(height: 12),
               Text('DAYWISE', textAlign: TextAlign.center, style: appFont(28, color: cs.primary)),
               Text(signUp ? 'Create your account.' : 'Welcome back.',
@@ -250,6 +251,7 @@ class _AuthPageState extends State<AuthPage> {
                 icon: const Icon(Icons.g_mobiledata, size: 30),
                 label: const Text('CONTINUE WITH GOOGLE'),
               ),
+              const AppFooter(),
             ]),
           ),
         ),

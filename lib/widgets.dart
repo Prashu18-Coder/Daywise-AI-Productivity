@@ -71,6 +71,82 @@ Future<String?> askText(BuildContext c, String title) async {
   return ok == true && v.isNotEmpty ? v : null;
 }
 
+/// The Daywise mark (a D with a tick), drawn in code on a white badge.
+class AppLogo extends StatelessWidget {
+  final double size;
+  const AppLogo(this.size, {super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(size * .28),
+          border: Border.all(color: Pal.border),
+          boxShadow: [BoxShadow(color: Pal.blue.withValues(alpha: .18), blurRadius: size * .25, offset: Offset(0, size * .08))],
+        ),
+        child: const CustomPaint(painter: _LogoPainter()),
+      );
+}
+
+class _LogoPainter extends CustomPainter {
+  const _LogoPainter();
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 1024);
+    final pen = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 76
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round;
+    final d = Path()
+      ..moveTo(292, 252)
+      ..lineTo(492, 252)
+      ..arcToPoint(const Offset(492, 772), radius: const Radius.circular(260))
+      ..lineTo(292, 772)
+      ..close();
+    canvas.drawPath(d, pen..color = Pal.blue);
+    final tick = Path()
+      ..moveTo(394, 516)
+      ..lineTo(482, 604)
+      ..lineTo(644, 426);
+    canvas.drawPath(tick, pen..color = Pal.accent);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+/// Copyright on the left, credit on the right. Each side wraps on narrow screens.
+class AppFooter extends StatelessWidget {
+  const AppFooter({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final style = appFont(9, w: FontWeight.w500, color: Pal.text2);
+    return Padding(
+      padding: const EdgeInsets.only(top: 28, bottom: 8),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        Expanded(child: Text('© 2026 Daywise.\nAll rights reserved.', style: style)),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text.rich(
+            TextSpan(children: [
+              const TextSpan(text: 'Made with '),
+              const WidgetSpan(
+                  alignment: PlaceholderAlignment.middle,
+                  child: Icon(Icons.favorite, size: 14, color: Colors.red, semanticLabel: 'love')),
+              const TextSpan(text: ' by\n'),
+              TextSpan(text: 'Sai Prasanth Madala', style: appFont(9, w: FontWeight.w700, color: Pal.blue)),
+            ]),
+            textAlign: TextAlign.right,
+            style: style,
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
 class GridBackdrop extends StatelessWidget {
   const GridBackdrop({super.key});
   @override
