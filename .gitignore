@@ -4,6 +4,7 @@
 *.pyc
 *.swp
 .DS_Store
+.build/
 .atom/
 .buildlog/
 .history
@@ -66,5 +67,6 @@ android/.kotlin/
 **/__pycache__/
 .venv/
 venv/
+*.apk
 *.aab
 .github/modernize/
