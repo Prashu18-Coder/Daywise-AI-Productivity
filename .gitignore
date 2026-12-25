@@ -66,6 +66,5 @@ android/.kotlin/
 **/__pycache__/
 .venv/
 venv/
-*.apk
 *.aab
 .github/modernize/
