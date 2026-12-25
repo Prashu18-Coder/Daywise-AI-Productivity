@@ -8,11 +8,11 @@ Daywise is a free productivity app that brings your tasks, calendar, habits, not
 
 | Home | Calendar |
 |---|---|
-| <img src="docs/screenshots/home.png" alt="Home page" width="300"> | <img src="docs/screenshots/calendar.png" alt="Calendar page" width="300"> |
+| <img src="./web/icons/daywise-01.jpeg" alt="Home page" width="300"> | <img src="./web/icons/daywise-02.jpeg" alt="Calendar page" width="300"> |
 
 | Notes | AI Assistant |
 |---|---|
-| <img src="docs/screenshots/notes.png" alt="Notes page" width="300"> | <img src="docs/screenshots/ai-assistant.png" alt="AI Assistant page" width="300"> |
+| <img src="./web/icons/daywise-03.jpeg" alt="Notes page" width="300"> | <img src="./web/icons/daywise-04.jpeg" alt="AI Assistant page" width="300"> |
 
 ## Features
 
