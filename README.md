@@ -4,15 +4,6 @@
 
 Daywise is a free productivity app that brings your tasks, calendar, habits, notes and focus time into one place. It is **currently in development**, and contributions are welcome.
 
-## Download the app
-
-**APK location in this project:** [`apk/Daywise.zip`](apk/Daywise.zip)
-
-1. Open the link above and download the zip file on your Android phone.
-2. Extract it and tap the `.apk` file inside.
-3. If Android asks, allow installation from unknown sources.
-4. Open Daywise and create your account.
-
 ## Screenshots
 
 | Home | Calendar |
@@ -54,7 +45,6 @@ lib/                  Flutter app
   pages/              One file per screen
 backend/app/main.py   AI assistant API
 supabase/migrations/  Database setup
-apk/                  Android app download
 docs/screenshots/     Images used in this README
 ```
 
