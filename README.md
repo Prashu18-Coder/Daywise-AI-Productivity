@@ -1,82 +1,124 @@
-# Daywise v4 — Make Every Day Count.
+# Daywise
 
-Flutter app + Supabase (auth, Postgres, RLS, Storage) + FastAPI service (Groq AI assistant).
-Black & gold UI (Orbitron), live clock, calendar, tasks (recurring + reminders), habits, daily goals,
-reminders, notes & file vault, Google sign-in, and an AI that can also add things for you.
+**Make Every Day Count.**
 
-## What's new in v4
-- **Black & gold theme**, no green. Gold text on black, black text on gold buttons.
-- **Live date & time** at the top right of the Today page.
-- **Calendar** (month view): tasks, reminders and exams per day; add a task or reminder on any date.
-- **Reminders**: standalone (one-off or repeating) and per-task ("10 min before", "1 day before"...). Alerts pop up while Daywise is open.
-- **Recurring tasks**: daily / weekdays / weekly / monthly. Ticking one off creates the next occurrence.
-- **Habits**: weekday schedule, streaks, 7-day check-in dots (tap a past dot to fix a day).
-- **Daily goals**: focus minutes + tasks per day (+ habits) with progress on Today.
-- **Settings**: display name, goals, default focus length, reminder alerts, sign out.
-- **Google sign-in**.
-- **Notes & Files**: write notes (pin them), upload PDFs / images / documents (20 MB each), add a note to any file, search both.
-- **Smarter AI**: knows your local time, goals, habits, reminders, exams and notes; can create tasks, reminders, notes and habits and tick off tasks when you ask.
+Daywise is a free productivity app that brings your tasks, calendar, habits, notes and focus time into one place. It is **currently in development**, and contributions are welcome.
 
-Navigation: bottom tabs are TODAY, TASKS, CALENDAR, HABITS, MORE. MORE holds Notes & Files, Reminders, AI Assistant, Focus, Exams, Settings.
+## Download the app
 
-## 1. Supabase
-**Fastest fix (recommended):** in **SQL Editor** paste and run `supabase/migrations/000_complete_setup.sql` once. It is re-runnable and creates everything (reminders, habits, notes, files, settings, storage bucket, grants). Use this if you see `PGRST205 Could not find the table 'public.reminders'`. Then restart the backend.
+**APK location in this project:** [`apk/Daywise.zip`](apk/Daywise.zip)
 
-1. Or create a project and run, in order:
-   `001_init.sql`, `002_grants.sql`, `003_v2.sql`, **`004_v4.sql`** (new; also creates the private `vault` storage bucket).
-   Upgrading from v3: just run `004_v4.sql`.
-2. **Authentication → Providers → Email**: turn "Confirm email" off for personal use.
-3. Click **Connect** and copy the Project URL and the publishable key (`sb_publishable_...`).
+1. Open the link above and download the zip file on your Android phone.
+2. Extract it and tap the `.apk` file inside.
+3. If Android asks, allow installation from unknown sources.
+4. Open Daywise and create your account.
 
-## 2. Google sign-in
-1. Google Cloud Console → APIs & Services → Credentials → **Create OAuth client ID** (type *Web application*).
-   Add this **Authorized redirect URI**: `https://YOURPROJECT.supabase.co/auth/v1/callback`
-2. Supabase → **Authentication → Providers → Google**: enable, paste the Client ID and Client secret.
-3. Supabase → **Authentication → URL Configuration**:
-   - Site URL: your app URL (for local testing `http://localhost:5000`).
-   - Redirect URLs: add `http://localhost:5000/**` and `io.supabase.daywise://login-callback/`.
-4. Run the web app on a fixed port so the redirect matches: `flutter run -d chrome --web-port 5000 ...`
-5. **Android**: in `android/app/src/main/AndroidManifest.xml`, inside the main `<activity>`, add
-```xml
-<intent-filter>
-  <action android:name="android.intent.action.VIEW" />
-  <category android:name="android.intent.category.DEFAULT" />
-  <category android:name="android.intent.category.BROWSABLE" />
-  <data android:scheme="io.supabase.daywise" android:host="login-callback" />
-</intent-filter>
+## Screenshots
+
+| Home | Calendar |
+|---|---|
+| <img src="docs/screenshots/home.png" alt="Home page" width="300"> | <img src="docs/screenshots/calendar.png" alt="Calendar page" width="300"> |
+
+| Notes | AI Assistant |
+|---|---|
+| <img src="docs/screenshots/notes.png" alt="Notes page" width="300"> | <img src="docs/screenshots/ai-assistant.png" alt="AI Assistant page" width="300"> |
+
+## Features
+
+| Feature | What it does |
+|---|---|
+| Home | Today's tasks, schedule, reminders and a daily progress meter |
+| Tasks | Priorities, due dates and repeating tasks |
+| Calendar | Month view of tasks, reminders and exams |
+| Habits | Weekly schedule, check-ins and streaks |
+| Focus | Pomodoro and deep-work timer |
+| Study streak | A day with 30 or more focus minutes earns 10 points |
+| Notes and Files | Write notes and upload PDFs, images and documents |
+| Reminders | One-off and repeating alerts while the app is open |
+| Exams | Track subjects, topics and preparation |
+| AI Assistant | Ask about your day, or let it add tasks, notes and habits |
+| Sudoku | A short break between focus sessions |
+| Sign in | Email and password, or Google |
+
+## Built with
+
+- **App:** Flutter (Android and web), Riverpod
+- **Database, login and file storage:** Supabase
+- **Backend:** Python, FastAPI
+- **AI:** Groq
+
+## Project structure
+
 ```
-   **iOS**: in `ios/Runner/Info.plist` add a URL type with scheme `io.supabase.daywise`.
-
-## 3. Backend (terminal 1)
+lib/                  Flutter app
+  pages/              One file per screen
+backend/app/main.py   AI assistant API
+supabase/migrations/  Database setup
+apk/                  Android app download
+docs/screenshots/     Images used in this README
 ```
+
+## Run it yourself
+
+You need [Flutter](https://docs.flutter.dev/get-started/install), Python 3.10 or newer, a free [Supabase](https://supabase.com) project and a [Groq](https://console.groq.com) API key.
+
+### 1. Database
+
+In the Supabase **SQL Editor**, paste and run `supabase/migrations/000_complete_setup.sql` once.
+
+Then open **Authentication**:
+
+- **URL Configuration:** set Site URL to `http://localhost:5000`, and add `http://localhost:5000/**` and `io.supabase.daywise://login-callback/` to Redirect URLs.
+- **Providers, Email:** turn off "Confirm email" while developing.
+- **Providers, Google (optional):** add a Client ID and secret from Google Cloud. The authorized redirect URI is `https://YOUR-PROJECT.supabase.co/auth/v1/callback`.
+
+### 2. Backend
+
+```powershell
 cd backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env     # fill SUPABASE_URL, SUPABASE_ANON_KEY (= publishable key), GROQ_API_KEY
+```
+
+Create `backend/.env` with your own values:
+
+```
+SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+SUPABASE_ANON_KEY=your-publishable-key
+GROQ_API_KEY=your-groq-key
+```
+
+Start it:
+
+```powershell
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
-Needs Python 3.10+. Check http://localhost:8000/health shows {"ok":true}. Restart it after updating to v4.
 
-## 4. App (terminal 2, from the folder containing pubspec.yaml)
-```
-flutter create . --project-name daywise --org com.daywise   # once
+`http://localhost:8000/health` should show `{"ok":true}`.
+
+### 3. App
+
+From the project root, in a second terminal:
+
+```powershell
 flutter pub get
-del test\widget_test.dart
-dart run flutter_launcher_icons                             # optional
-```
-`run.bat`:
-```
-@echo off
-flutter run -d chrome --web-port 5000 ^
- --dart-define=SUPABASE_URL=https://YOURPROJECT.supabase.co ^
- --dart-define=SUPABASE_ANON_KEY=sb_publishable_YOURKEY ^
- --dart-define=API_URL=http://localhost:8000
+flutter run -d chrome --web-port 5000 --dart-define=SUPABASE_URL=https://YOUR-PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=your-publishable-key --dart-define=API_URL=http://localhost:8000
 ```
 
-## Notes
-- Reminder alerts are in-app: they show while Daywise is open (tab or app running). They are not system push notifications.
-- The AI sees note text and file *names/notes*, not the contents of uploaded files.
-- Streak day = 30+ minutes of completed focus time (local time), worth 10 points. Stopping a session early discards it.
-- Android release builds need the INTERNET permission in AndroidManifest.xml.
-- Files live in a private bucket under your user id and are opened with short-lived signed links.
+To build the Android app, use `flutter build apk --release` with the same three `--dart-define` values. The file is created at `build/app/outputs/flutter-apk/app-release.apk`. On a phone, `API_URL` must be an address the phone can reach, such as a deployed `https://` backend.
+
+## Contributing
+
+1. Fork this repository.
+2. Create a branch: `git switch -c feature/your-idea`
+3. Make your changes and run `flutter analyze`.
+4. Push and open a pull request.
+
+Never commit `.env` files or secret keys.
+
+## Credits
+
+Made with love by **Sai Prasanth Madala**.
+
+© 2026 Daywise. All rights reserved.
