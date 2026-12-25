@@ -52,7 +52,7 @@ class Shell extends ConsumerWidget {
                     labelType: NavigationRailLabelType.all,
                     leading: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Image.asset('assets/icon/icon.png', height: 44),
+                      child: const AppLogo(52),
                     ),
                     destinations: [
                       for (final d in _items)
